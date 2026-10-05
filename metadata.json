@@ -1,0 +1,6 @@
+{
+  "name": "Gaming Matrix",
+  "description": "Pakistan's premier cyberpunk PC hardware & custom rig e-commerce platform with Live Interactive 3D Setup Previewer, hardware compatibility validation, and local PKR payment options.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
