@@ -181,6 +181,23 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     };
 
     setCompletedOrder(newOrder);
+    fetch('https://script.google.com/macros/s/AKfycbyUNg75UpZW9pUElo-J1K7S9qEguAFQi5iyOpevxZwipeNF1-NUzAhKE5T2yhqyBfuy/exec', {
+  method: 'POST',
+  mode: 'no-cors',
+  headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+  body: JSON.stringify({
+    full_name: (newOrder as any)?.customerName || (newOrder as any)?.fullName || (newOrder as any)?.address?.fullName || '',
+    phone: (newOrder as any)?.phone || (newOrder as any)?.address?.phone || '',
+    email: (newOrder as any)?.email || (newOrder as any)?.address?.email || '',
+    city: (newOrder as any)?.city || (newOrder as any)?.address?.city || '',
+    delivery_address: (newOrder as any)?.deliveryAddress || (newOrder as any)?.address?.street || (newOrder as any)?.address?.address || '',
+    total_amount: (newOrder as any)?.totalAmount ?? (newOrder as any)?.total ?? '',
+    build_specs: Array.isArray((newOrder as any)?.items)
+      ? (newOrder as any).items.map((i: any) => `${i?.product?.name || i?.name || 'Item'} x${i?.quantity || 1}`).join(', ')
+      : ''
+  })
+}).catch(() => {});
+
     onOrderCompleted(newOrder);
     setStep('confirmed');
   };
