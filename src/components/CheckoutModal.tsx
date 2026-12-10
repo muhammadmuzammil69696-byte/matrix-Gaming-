@@ -190,7 +190,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     phone: (newOrder as any)?.customer?.phone || (newOrder as any)?.phone || '',
     email: (newOrder as any)?.customer?.email || (newOrder as any)?.email || '',
     city: (newOrder as any)?.customer?.city || (newOrder as any)?.city || '',
-    delivery_address: (newOrder as any)?.customer?.address || (newOrder as any)?.customer?.street || (newOrder as any)?.customer?.deliveryAddress || '',
+    delivery_address: (newOrder as any)?.customer?.address || (newOrder as any)?.customer?.street || (newOrder as any)?.customer?.deliveryAddress || (newOrder as any)?.customer?.line1 || (newOrder as any)?.deliveryAddress || (newOrder as any)?.address || '',
+
     total_amount: (newOrder as any)?.totalAmountPKR ?? (newOrder as any)?.totalAmount ?? '',
     build_specs: Array.isArray((newOrder as any)?.items)
       ? (newOrder as any).items.map((i: any) => `${i?.product?.name || i?.name || 'Item'} x${i?.quantity || 1}`).join(', ')
